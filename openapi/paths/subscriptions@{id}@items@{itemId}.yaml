@@ -21,7 +21,7 @@ patch:
     content:
       application/json:
         schema:
-          $ref: ../components/requestBodies/SubscriptionItemUpdate.yaml
+          $ref: ../components/requestBodies/OrderItemUpdate.yaml
     description: Update item request.
     required: true
   responses:

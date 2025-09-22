@@ -1,0 +1,50 @@
+parameters:
+  - $ref: ../components/parameters/resourceId.yaml
+  - name: itemId
+    in: path
+    description: ID of the order item.
+    required: true
+    schema:
+      type: string
+patch:
+  x-badges:
+    - name: Experimental
+  x-products:
+    - Core
+  tags:
+    - Orders experimental
+  summary: Update an order item
+  operationId: PatchOrderItem
+  x-sdk-operation-name: updateItem
+  description: Updates an order item. This is an experimental endpoint and may be changed or removed in the future.
+  requestBody:
+    content:
+      application/json:
+        schema:
+          $ref: ../components/requestBodies/OrderItemUpdate.yaml
+    description: Update item request.
+    required: true
+  responses:
+    '200':
+      description: Order item updated.
+      headers:
+        X-RateLimit-Limit:
+          $ref: ../components/headers/X-RateLimit-Limit.yaml
+        X-RateLimit-Remaining:
+          $ref: ../components/headers/X-RateLimit-Remaining.yaml
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/Order.yaml
+    '401':
+      $ref: ../components/responses/Unauthorized.yaml
+    '403':
+      $ref: ../components/responses/Forbidden.yaml
+    '422':
+      $ref: ../components/responses/ValidationError.yaml
+    '429':
+      $ref: ../components/responses/TooManyRequests.yaml
+  x-codeSamples:
+    - lang: JavaScript
+      source:
+        $ref: "../code_samples/JavaScript/orders@{id}@items@{itemId}/patch.js"

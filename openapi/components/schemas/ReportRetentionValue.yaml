@@ -50,3 +50,5 @@ properties:
                 description: |-
                   Total value of transactions.
                   This value is calculated based on: `income transactions` minus `loss transactions`.
+
+# Update: 2025-10-10
